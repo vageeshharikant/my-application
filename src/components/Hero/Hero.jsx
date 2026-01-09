@@ -1,54 +1,45 @@
-import React, { useEffect, useState } from "react";
-import carPng from "../../assets/car.png";
-import yellowCar from "../../assets/banner-car.png";
-import AOS from "aos";
+import carPng from "../../assets/etios-inside.png";
 
-const Hero = ({ theme }) => {
-  useEffect(() => {
-    AOS.refresh();
-  });
+const Hero = () => {
   return (
-    <div className="dark:bg-black dark:text-white duration-300 ">
-      <div className="container min-h-[620px] flex">
-        <div className="grid grid-cols-1 sm:grid-cols-2 place-items-center">
-          <div
-            data-aos="zoom-in"
-            data-aos-duration="1500"
-            data-aos-once="false"
-            className="order-1 sm:order-2"
-          >
-            <img
-              src={theme === "dark" ? carPng : yellowCar}
-              alt=""
-              className="sm:scale-125 relative -z-10 max-h-[600px] drop-shadow-[2px_20px_6px_rgba(0,0,0,0.50)]"
-            />
-          </div>
-          <div className="space-y-5 order-2 sm:order-1 sm:pr-32 ">
-            <p data-aos="fade-up" className="text-primary text-2xl font-serif">
-              Effortless
-            </p>
-            <h1
-              data-aos="fade-up"
-              data-aos-delay="600"
-              className="text-5xl lg:text-7xl font-semibold font-serif"
-            >
-              Car Rental
-            </h1>
-            <p data-aos="fade-up" data-aos-delay="1000">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione
-              veritatis explicabo quibusdam quae reprehenderit ab{" "}
-            </p>
-            <button
-              data-aos="fade-up"
-              data-aos-delay="1500"
+    <div className="relative w-full min-h-screen flex items-center justify-center px-6 sm:px-12">
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${carPng})`,
+          backgroundSize: "cover", // Ensures full coverage without shrinking
+          backgroundPosition: "center", // Keeps the focal point in the center
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+      </div>
+
+      {/* Content Section */}
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center py-12 px-6">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold leading-tight">
+          Sri Ganesh Taxi Service
+        </h1>
+
+        {/* Buttons */}
+        <div className="mt-6 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+          <button
+             className="w-full sm:w-auto bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold"
               onClick={() => {
-                AOS.refreshHard();
-              }}
-              className="rounded-md bg-primary hover:bg-primary/80 transition duration-500 py-2 px-6 text-black"
-            >
-              Get Started
-            </button>
-          </div>
+              window.location.href = "mailto:sriganeshtaxiservices@gmail.com?subject=Taxi Inquiry";
+              }
+            }
+          >
+              Email Query
+          </button>
+          <button
+            className="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold"
+            onClick={() => (window.location.href = "tel:+917483196732")}
+          >
+            CALL +91 74831 96732
+          </button>
         </div>
       </div>
     </div>
